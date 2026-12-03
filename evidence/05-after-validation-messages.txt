@@ -1,0 +1,11 @@
+$ node evidence/probe.mts   # AFTER fix, fictional clock 08:00
+0 min   (10:00-10:00, Room 101)      -> unavailable | Duration must be greater than 0 minutes (start and end are the same).
+120 min (13:00-15:00, Room 101)      -> available   | The room is available for the selected time.
+121 min (13:00-15:01, Room 101)      -> unavailable | Booking is 121 minutes, which exceeds the 120-minute maximum duration.
+overlap (09:30-10:30, Room 101)      -> unavailable | Overlaps existing booking (09:00–10:00 by Prof. Smith).
+adjacent after b1 (10:00-11:00)      -> available   | The room is available for the selected time.
+adjacent before b2 (11:00-12:00)     -> available   | The room is available for the selected time.
+blocked room Lab A (10:00-11:00)     -> unavailable | This room is currently blocked and cannot be booked.
+past start (07:00-08:00)             -> unavailable | Start time must be after the current time.
+reversed (11:00-10:00)               -> unavailable | Invalid time interval. Start must be before end and within 00:00–24:00.
+bookings unchanged after all checks: true
