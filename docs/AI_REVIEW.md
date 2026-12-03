@@ -1,6 +1,6 @@
 # Task 07 — Simulated AI-agent review (read-only)
 
-**Reviewer:** AI assistant (Claude), read-only on the PR diff `main...feature/issue-1-duration-feedback`
+**Reviewer:** AI assistant, read-only on the PR diff `main...feature/issue-1-duration-feedback`
 (commits 0f3c78e, ce11121, 42e22dc, 8583b80). The reviewer made no edits during the review.
 **Perspectives:** Security · Performance · Tests.
 **Rule:** no finding is accepted without independent verification. Each one is backed by
