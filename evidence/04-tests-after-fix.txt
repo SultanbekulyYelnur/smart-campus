@@ -1,6 +1,6 @@
 $ npm test   # AFTER fix, branch feature/issue-1-duration-feedback, 2026-12-03T17:44:49+05:00
 
- RUN  v2.1.9 C:/Users/Elnur/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/6133dd5e-c11a-4f9d-9083-2317cd648f14/293d1815-28fb-4d2c-98ac-bcba8db9fc88/scratch-2026-12-03-71260e/smart-campus-room-checker
+ RUN  v2.1.9 <repo>
 
  ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 0 minutes is unavailable and says the duration must be greater than 0
  ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 120 minutes (13:00–15:00) is available

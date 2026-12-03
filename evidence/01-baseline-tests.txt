@@ -1,6 +1,6 @@
 $ npm test   # baseline, main @ a218774, 2026-12-03T17:42:51+05:00
 
- RUN  v2.1.9 C:/Users/Elnur/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/6133dd5e-c11a-4f9d-9083-2317cd648f14/293d1815-28fb-4d2c-98ac-bcba8db9fc88/scratch-2026-12-03-71260e/smart-campus-room-checker
+ RUN  v2.1.9 <repo>
 
  ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a start time at or before the current time
  ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a reversed interval (end <= start)
