@@ -2,7 +2,7 @@
 
 **From:** `feature/issue-1-duration-feedback` → **into:** `main`
 **Closes:** #1 · **Refs:** #2 (tests; close #2 after merge if the reviewer agrees coverage is sufficient)
-**Reviewer requested:** _teammate GitHub username_. The author does **not** self-approve.
+**Reviewer requested:** Madiyar (teammate). The author (Yelnur) does **not** self-approve.
 
 ## Problem
 A 0-minute request (start = end, e.g. 20:00–20:00) returned the generic

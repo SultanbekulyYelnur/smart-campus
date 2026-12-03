@@ -1,6 +1,6 @@
 # Issue #2 — Add regression tests for duration boundaries, overlap, blocked room and adjacency
 
-**Labels:** tests, AC2, AC3, AC4, AC5 · **Owner:** Yelnur (author) · **Reviewer:** _teammate_ · **Status:** In progress
+**Labels:** tests, AC2, AC3, AC4, AC5 · **Owner:** Yelnur (author) · **Reviewer:** Madiyar · **Status:** In progress
 
 ## Problem
 `src/logic.test.ts` has no test for a **0-minute** booking, does not check the

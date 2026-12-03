@@ -1,6 +1,6 @@
 # Issue #1 — 0-minute booking gets an unclear "Invalid time interval" message
 
-**Labels:** bug, validation, AC2, AC6 · **Owner:** Yelnur (author) · **Reviewer:** _teammate_ · **Status:** In progress
+**Labels:** bug, validation, AC2, AC6 · **Owner:** Yelnur (author) · **Reviewer:** Madiyar · **Status:** In progress
 
 ## Problem
 When start and end are the same (duration = 0 min), the checker answers
