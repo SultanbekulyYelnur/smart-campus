@@ -3,7 +3,7 @@
 > **Status: NOT DONE YET.** A teammate must fill this in. The author and AI must not fill it in.
 > Leave the comments on the GitHub PR itself, then copy them here or screenshot the PR conversation.
 
-**PR:** #___ · **Reviewer:** Madiyar · **Date:** ______
+**PR:** [#3](https://github.com/SultanbekulyYelnur/smart-campus/pull/3) · **Reviewer:** Madiyar · **Date:** ______
 **Read:** PR diff `main...feature/issue-1-duration-feedback`, Issue #1, Issue #2, AC1–AC6 (README).
 
 ## Checklist
