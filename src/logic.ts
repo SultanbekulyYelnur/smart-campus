@@ -22,6 +22,11 @@ export function checkAvailability(
   currentTime: number,
   roomBookings: Booking[],
 ): CheckResult {
+  // AC2: duration must be greater than 0 (checked first so the user gets a specific message)
+  if (start === end) {
+    return { decision: 'unavailable', reason: 'Duration must be greater than 0 minutes (start and end are the same).' };
+  }
+
   // AC1: 0 ≤ start < end ≤ 1440 and start after current time
   if (start < 0 || start >= end || end > MINUTE) {
     return { decision: 'unavailable', reason: 'Invalid time interval. Start must be before end and within 00:00–24:00.' };
@@ -32,7 +37,10 @@ export function checkAvailability(
 
   // AC2: duration ≤ 120 min
   if (end - start > MAX_DURATION) {
-    return { decision: 'unavailable', reason: 'Booking exceeds the 120-minute maximum duration.' };
+    return {
+      decision: 'unavailable',
+      reason: `Booking is ${end - start} minutes, which exceeds the 120-minute maximum duration.`,
+    };
   }
 
   // AC3: room blocked

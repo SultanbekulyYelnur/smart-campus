@@ -1,0 +1,57 @@
+$ npm test   # new regression tests BEFORE fix, branch feature/issue-1-duration-feedback, 2026-12-03T17:44:22+05:00
+
+ RUN  v2.1.9 <repo>
+
+ ✓ src/logic.test.ts (18 tests) 28ms
+ ❯ src/regression.test.ts (12 tests | 2 failed) 31ms
+   × Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 0 minutes is unavailable and says the duration must be greater than 0 19ms
+     → expected 'Invalid time interval. Start must be …' to match /greater than 0 minutes/i
+   × Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 121 minutes (13:00–15:01) is unavailable and states the requested length 2ms
+     → expected 'Booking exceeds the 120-minute maximu…' to match /121 minutes/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 0 minutes is unavailable and says the duration must be greater than 0
+AssertionError: expected 'Invalid time interval. Start must be …' to match /greater than 0 minutes/i
+
+- Expected: 
+/greater than 0 minutes/i
+
++ Received: 
+"Invalid time interval. Start must be before end and within 00:00–24:00."
+
+ ❯ src/regression.test.ts:15:24
+     13|     const res = checkAvailability(600, 600, false, NOW, r1());
+     14|     expect(res.decision).toBe('unavailable');
+     15|     expect(res.reason).toMatch(/greater than 0 minutes/i);
+       |                        ^
+     16|   });
+     17| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 121 minutes (13:00–15:01) is unavailable and states the requested length
+AssertionError: expected 'Booking exceeds the 120-minute maximu…' to match /121 minutes/
+
+- Expected: 
+/121 minutes/
+
++ Received: 
+"Booking exceeds the 120-minute maximum duration."
+
+ ❯ src/regression.test.ts:26:24
+     24|     const res = checkAvailability(780, 901, false, NOW, r1());
+     25|     expect(res.decision).toBe('unavailable');
+     26|     expect(res.reason).toMatch(/121 minutes/);
+       |                        ^
+     27|     expect(res.reason).toMatch(/120-minute maximum/);
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 28 passed (30)
+   Start at  17:44:29
+   Duration  3.43s (transform 222ms, setup 0ms, collect 371ms, tests 59ms, environment 1ms, prepare 642ms)
+
+exit code: 1

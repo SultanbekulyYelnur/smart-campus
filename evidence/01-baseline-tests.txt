@@ -1,0 +1,29 @@
+$ npm test   # baseline, main @ a218774, 2026-12-03T17:42:51+05:00
+
+ RUN  v2.1.9 <repo>
+
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a start time at or before the current time
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a reversed interval (end <= start)
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects an end time beyond 24:00 (1440)
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > accepts a valid future interval within bounds
+ ✓ src/logic.test.ts > AC2 — duration must not exceed 120 minutes > rejects a 121-minute booking
+ ✓ src/logic.test.ts > AC2 — duration must not exceed 120 minutes > accepts exactly 120 minutes
+ ✓ src/logic.test.ts > AC3 — blocked room cannot be booked > rejects any slot on a blocked room
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > rejects a slot overlapping an existing booking
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > allows touching endpoints — slot ending where a booking starts
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > allows touching endpoints — slot starting where a booking ends
+ ✓ src/logic.test.ts > AC5 — bookings list sorted by start time > fixture bookings for a room are in ascending start order
+ ✓ src/logic.test.ts > AC6 — touching endpoints are allowed > overlaps() allows adjacent non-overlapping slots
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > has exactly 6 rooms with stable ids and properties
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > has exactly 6 bookings referencing valid rooms with valid time ranges
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > room r3 is the only blocked room in fixtures
+ ✓ src/logic.test.ts > parseTime and fmt helpers > parses valid HH:MM strings into minutes
+ ✓ src/logic.test.ts > parseTime and fmt helpers > rejects invalid time strings
+ ✓ src/logic.test.ts > parseTime and fmt helpers > formats minutes back to HH:MM
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  17:42:58
+   Duration  4.77s (transform 118ms, setup 0ms, collect 156ms, tests 19ms, environment 0ms, prepare 3.52s)
+
+exit code: 0

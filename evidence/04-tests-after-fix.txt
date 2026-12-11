@@ -1,0 +1,41 @@
+$ npm test   # AFTER fix, branch feature/issue-1-duration-feedback, 2026-12-03T17:44:49+05:00
+
+ RUN  v2.1.9 <repo>
+
+ ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 0 minutes is unavailable and says the duration must be greater than 0
+ ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 120 minutes (13:00–15:00) is available
+ ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > 121 minutes (13:00–15:01) is unavailable and states the requested length
+ ✓ src/regression.test.ts > Issue #1 / AC2 + AC6 — duration boundaries 0, 120, 121 > a reversed interval keeps its own message (not the 0-minute one)
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > partial overlap (09:30–10:30) is unavailable
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > fully contained slot (09:15–09:45) is unavailable
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > slot covering an existing booking (08:30–10:30) is unavailable
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > blocked room (Lab A) is unavailable even for a free, valid slot
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > adjacent after a booking (10:00–11:00 after 09:00–10:00) is available
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > adjacent before a booking (11:00–12:00 before 12:00–13:00) is available
+ ✓ src/regression.test.ts > Issue #2 — retest overlap, blocked room and adjacent intervals > a slot exactly between two bookings (10:00–12:00) is available
+ ✓ src/regression.test.ts > AC5 — existing bookings remain unchanged > bookings and rooms are deep-equal before and after many checks
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a start time at or before the current time
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects a reversed interval (end <= start)
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > rejects an end time beyond 24:00 (1440)
+ ✓ src/logic.test.ts > AC1 — valid interval and start after current time > accepts a valid future interval within bounds
+ ✓ src/logic.test.ts > AC2 — duration must not exceed 120 minutes > rejects a 121-minute booking
+ ✓ src/logic.test.ts > AC2 — duration must not exceed 120 minutes > accepts exactly 120 minutes
+ ✓ src/logic.test.ts > AC3 — blocked room cannot be booked > rejects any slot on a blocked room
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > rejects a slot overlapping an existing booking
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > allows touching endpoints — slot ending where a booking starts
+ ✓ src/logic.test.ts > AC4 — no overlap with existing bookings (touching endpoints allowed) > allows touching endpoints — slot starting where a booking ends
+ ✓ src/logic.test.ts > AC5 — bookings list sorted by start time > fixture bookings for a room are in ascending start order
+ ✓ src/logic.test.ts > AC6 — touching endpoints are allowed > overlaps() allows adjacent non-overlapping slots
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > has exactly 6 rooms with stable ids and properties
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > has exactly 6 bookings referencing valid rooms with valid time ranges
+ ✓ src/logic.test.ts > Fixture data integrity — unchanged fixtures > room r3 is the only blocked room in fixtures
+ ✓ src/logic.test.ts > parseTime and fmt helpers > parses valid HH:MM strings into minutes
+ ✓ src/logic.test.ts > parseTime and fmt helpers > rejects invalid time strings
+ ✓ src/logic.test.ts > parseTime and fmt helpers > formats minutes back to HH:MM
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  17:44:56
+   Duration  4.65s (transform 209ms, setup 0ms, collect 297ms, tests 36ms, environment 1ms, prepare 956ms)
+
+exit code: 0
